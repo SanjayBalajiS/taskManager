@@ -1,0 +1,249 @@
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f6fb;
+  color: #1e293b;
+}
+
+/* Main Application Container */
+.app-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 25px;
+}
+
+/* Header */
+.header-card {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  padding: 30px;
+  border-radius: 14px;
+  color: white;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.15);
+  place-items: center;
+}
+
+.app-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* Navigation */
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: white;
+  padding: 15px;
+  margin: 25px 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.navigation a {
+  text-decoration: none;
+  color: #475569;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.navigation a:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.navigation a.router-link-active {
+  background: #2563eb;
+  color: white;
+}
+
+/* Page Containers */
+.dashboard-container,
+.tasks-container {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #e8eaf0;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-container > h2,
+.tasks-container > h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+  color: #172033;
+}
+
+/* Statistics */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.stats-container h2 {
+  background: #eff6ff;
+  padding: 25px 15px;
+  border-radius: 12px;
+  color: #2563eb;
+  font-size: 19px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Task Input Form */
+.task-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.task-form input {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.task-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Add Button */
+.add-button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-button:hover {
+  background: #1d4ed8;
+}
+
+/* Task List */
+.task-section {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual Task */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.task-item:hover {
+  border-color: #93c5fd;
+  background: #f1f5f9;
+}
+
+.task-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #2563eb;
+}
+
+/* Task Title */
+.task-title {
+  flex: 1;
+  font-size: 15px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+/* Delete Button */
+.delete-button {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-button:hover {
+  background: #dc2626;
+  color: white;
+}
+
+/* Empty State */
+.tasks-container p {
+  color: #94a3b8;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-container {
+    margin: 15px auto;
+    padding: 15px;
+  }
+
+  .app-header h1 {
+    font-size: 24px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .navigation {
+    gap: 8px;
+  }
+
+  .navigation a {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-item {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .delete-button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
